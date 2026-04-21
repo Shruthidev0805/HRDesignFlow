@@ -1,0 +1,89 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Courier New", Courier, monospace;
+}
+
+body {
+  @apply antialiased bg-[#f1f5f9] text-[#1e293b];
+}
+
+.react-flow__edge-path {
+  @apply !stroke-[2] !stroke-[#94a3b8] transition-all;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  @apply !stroke-[#3b82f6];
+}
+
+.react-flow__handle {
+  @apply !w-2 !h-2 !bg-[#94a3b8] !border-2 !border-white !rounded-full transition-colors;
+}
+
+.react-flow__handle:hover {
+  @apply !bg-[#3b82f6];
+}
+
+.react-flow__controls button {
+  @apply !border-none !bg-white hover:!bg-[#f8fafc] transition-colors !p-1 !h-8 !w-8;
+}
+
+.react-flow__controls button svg {
+  @apply !fill-[#94a3b8] group-hover:!fill-[#3b82f6];
+}
+
+.react-flow__edge.error .react-flow__edge-path {
+  @apply !stroke-red-400;
+  stroke-dasharray: 5 5;
+  animation: dash 1s linear infinite;
+}
+
+@keyframes dash {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.node-error {
+  @apply ring-2 ring-red-400 !border-red-400;
+  animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translate3d(-1px, 0, 0);
+  }
+  20%,
+  80% {
+    transform: translate3d(2px, 0, 0);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-2px, 0, 0);
+  }
+  40%,
+  60% {
+    transform: translate3d(2px, 0, 0);
+  }
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
